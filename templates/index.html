@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{%block title%}
+<title>Intelligent Sand</title>
+{%endblock%}
+
+{%block body%}
+
+
+{% if chats | length < 1 %}
+
+<h1 class="chat-header">Start Brainstorming with Intelligent Sand!!</h1>
+
+{% else %}
+
+<table  class = "chat-table" style="width:100%; border-collapse: collapse; text-align: left;" >
+    <tr>
+        <th class="user-header" style="margin-right: 10px; padding: 10px;">User</th>
+        <th class="ai-header" style="margin-left: 10px; padding: 10px;">Intelligent Sand</th>
+    </tr>
+
+    {% for chat in chats %}
+    {% if chat.responder == 1 %}
+    <tr class="chat-row">
+        <td style="padding: 5px;">  </td>
+        <td style="padding: 5px;"> {{ chat.message }} </td>
+    </tr>
+    {% else %}
+    <tr class="chat-row">
+        <td style="padding: 5px;"> {{ chat.message }} </td>
+        <td style="padding: 5px;">  </td>
+    </tr>
+    {% endif %}
+    {% endfor %}
+
+</table>
+
+{% endif %}
+
+
+<form action="/" method="POST" class="chat-form">
+    <input type="text" class="message-input" name="message" placeholder="Ask me anything..." required>
+    <button class="send-button" type="submit">Send</button>
+</form>
+
+<form action="/clear" method="POST" class="chat-form">
+    <button class="clear-button" type="submit">Clear Chat</button>
+</form>
+{% endblock %}
