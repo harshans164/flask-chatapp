@@ -9,7 +9,10 @@
 
 {% if chats | length < 1 %}
 
-<h1 class="chat-header">Start Brainstorming with Intelligent Sand!!</h1>
+<div class="chat-header">
+<h1>Start Brainstorming with Intelligent Sand!!</h1>
+<h5 style="color: grey">Powered by Llama 3.1 Nemotron 70b instruct</h5>
+</div>
 
 {% else %}
 
@@ -23,11 +26,11 @@
     {% if chat.responder == 1 %}
     <tr class="chat-row">
         <td style="padding: 5px;">  </td>
-        <td style="padding: 5px;"> {{ chat.message }} </td>
+        <td style="padding: 5px; background: rgb(117, 223, 124)"> {{ chat.message }} </td>
     </tr>
     {% else %}
     <tr class="chat-row">
-        <td style="padding: 5px;"> {{ chat.message }} </td>
+        <td style="padding: 5px; background: rgb(161, 194, 161);"> {{ chat.message }} </td>
         <td style="padding: 5px;">  </td>
     </tr>
     {% endif %}

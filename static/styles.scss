@@ -4,16 +4,9 @@ flex-direction: column;
 justify-content: center;
 align-items: center;
 border: 2px solid rgb(34, 98, 73);
-border-radius: 5px;}
+border-radius: 5px;
+}
 
-// .chat-row {
-//     border: 1px solid #ccc;
-//     padding: 10px;
-//     width: 50px;
-//     height: 100px;
-//     overflow-y: scroll;
-//     margin-bottom: 10px;
-// }   
 
 
 .user-header {
@@ -60,10 +53,8 @@ border-radius: 5px;}
 
 .chat-header{
     margin: 20px;
-    font-size: 30px;
-    font-weight: bold;
     color: rgb(34, 98, 73);
     border: 2px solid rgb(34, 98, 73);
-    padding: 20px;
+    padding: 1 0px;
     border-radius: 6px;
 }
